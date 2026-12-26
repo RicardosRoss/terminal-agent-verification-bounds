@@ -1,0 +1,250 @@
+{
+  "benchmark": "Terminal-Bench 2.0 (89 containerized tasks: 20 dev + 69 blind)",
+  "full_89_runs": [
+    {
+      "run": "Qwen4-35B-A3B v9",
+      "concurrency": 12,
+      "solved": 47,
+      "total": 89,
+      "dev_20": 16,
+      "blind_69": 31,
+      "hard_timeouts": 15,
+      "wall_min": 156.2,
+      "bo2": false
+    },
+    {
+      "run": "Qwen4-35B-A3B v12",
+      "concurrency": 12,
+      "solved": 45,
+      "total": 89,
+      "dev_20": 14,
+      "blind_69": 31,
+      "hard_timeouts": 6,
+      "wall_min": 158.0,
+      "bo2": false
+    },
+    {
+      "run": "Qwen4-35B-A3B v14",
+      "concurrency": 8,
+      "solved": 40,
+      "total": 89,
+      "dev_20": 10,
+      "blind_69": 30,
+      "hard_timeouts": 4,
+      "wall_min": 216.2,
+      "bo2": false
+    },
+    {
+      "run": "Qwen4-35B-A3B v16",
+      "concurrency": 8,
+      "solved": 47,
+      "total": 89,
+      "dev_20": 15,
+      "blind_69": 32,
+      "hard_timeouts": 0,
+      "wall_min": 196.5,
+      "bo2": false
+    },
+    {
+      "run": "Qwen4-35B-A3B v20.1",
+      "concurrency": 10,
+      "solved": 43,
+      "total": 89,
+      "dev_20": 13,
+      "blind_69": 30,
+      "hard_timeouts": 5,
+      "wall_min": 194.0,
+      "bo2": true
+    },
+    {
+      "run": "GLM-5.3-flash v12",
+      "concurrency": 8,
+      "solved": 48,
+      "total": 89,
+      "dev_20": 13,
+      "blind_69": 35,
+      "hard_timeouts": 4,
+      "wall_min": 155.5,
+      "bo2": false
+    },
+    {
+      "run": "GLM-5.3-flash v16",
+      "concurrency": 8,
+      "solved": 49,
+      "total": 89,
+      "dev_20": 9,
+      "blind_69": 40,
+      "hard_timeouts": 10,
+      "wall_min": 203.0,
+      "bo2": false
+    }
+  ],
+  "qwen4_5run_stability": {
+    "pass_5_of_5_steady": 22,
+    "pass_4_of_5": 20,
+    "pass_3_of_5": 3,
+    "pass_2_of_5": 9,
+    "pass_1_of_5": 5,
+    "pass_0_of_5_zero": 30,
+    "pass_at_5_union": 59,
+    "empirical_single_run_ev": 44.4
+  },
+  "failure_stage_decomposition": {
+    "v16": {
+      "total_fails": 42,
+      "pre_verify_exhaustion_or_timeout": 30,
+      "false_pass": 12
+    },
+    "v20_1": {
+      "total_fails": 46,
+      "pre_verify_exhaustion_or_timeout": 35,
+      "false_pass": 11
+    }
+  },
+  "offline_89_replay": {
+    "unconditional_bo2_v20_1": {
+      "triggered": 33,
+      "steady_22_disturbed": 18,
+      "extra_seconds": 13176,
+      "extra_api_calls": 1118
+    },
+    "file_heuristic_risk_gated_v21": {
+      "triggered_v16": 28,
+      "triggered_v20_1": 31,
+      "steady_22_disturbed_v20_1": 17,
+      "fluct_fp_recall_v16": [
+        0,
+        6
+      ],
+      "extra_seconds": 11562,
+      "extra_api_calls": 957
+    },
+    "selective_v22_1": {
+      "L1_audit_v16": {
+        "triggered": 19,
+        "steady_22_disturbed": 3,
+        "all_fp_recall": [
+          7,
+          12
+        ],
+        "est_extra_seconds": 855,
+        "est_extra_api_calls": 57
+      },
+      "L1_audit_v20_1": {
+        "triggered": 10,
+        "steady_22_disturbed": 1,
+        "est_extra_seconds": 450,
+        "est_extra_api_calls": 30
+      },
+      "L2_midrun_pivot_v16": {
+        "triggered": 27,
+        "steady_22_disturbed": 0,
+        "fluct_fail_hit": [
+          6,
+          12
+        ]
+      },
+      "L2_midrun_pivot_v20_1": {
+        "triggered": 28,
+        "steady_22_disturbed": 1,
+        "fluct_fail_hit": [
+          10,
+          16
+        ]
+      },
+      "L3_endgame_guard": {
+        "steady_22_disturbed": 0,
+        "verify_fail_bypass_precision": [
+          3,
+          3
+        ]
+      },
+      "thinking_guard_ge4_negative_cutoff": {
+        "steady_22_disturbed": 0,
+        "fail_purity_across_dual_baselines": [
+          17,
+          17
+        ]
+      }
+    }
+  },
+  "live_bo2mix12_glm_c4": [
+    {
+      "version": "v16",
+      "bo2_mode": "off",
+      "solved": 6,
+      "canary_6": 6,
+      "target_6": 0,
+      "wall_min": null,
+      "non_tail_10_open_s": null,
+      "main_api_s": 2396,
+      "main_comp_tokens": null
+    },
+    {
+      "version": "v19",
+      "bo2_mode": "audit_triggered",
+      "solved": 8,
+      "canary_6": 6,
+      "target_6": 2,
+      "wall_min": 70.9,
+      "non_tail_10_open_s": 4739,
+      "main_api_s": 1665,
+      "main_comp_tokens": 141100
+    },
+    {
+      "version": "v20",
+      "bo2_mode": "unconditional",
+      "solved": 9,
+      "canary_6": 6,
+      "target_6": 3,
+      "wall_min": 51.3,
+      "non_tail_10_open_s": 6624,
+      "main_api_s": 2148,
+      "main_comp_tokens": 97800
+    },
+    {
+      "version": "v21",
+      "bo2_mode": "file_heuristic_risk_gated",
+      "solved": 9,
+      "canary_6": 5,
+      "target_6": 4,
+      "wall_min": 72.6,
+      "non_tail_10_open_s": 7795,
+      "main_api_s": 3848,
+      "main_comp_tokens": 205300
+    },
+    {
+      "version": "v22",
+      "bo2_mode": "off_3layer_selective",
+      "solved": 8,
+      "canary_6": 6,
+      "target_6": 2,
+      "wall_min": 70.8,
+      "non_tail_10_open_s": 4959,
+      "main_api_s": 2768,
+      "main_comp_tokens": 155500
+    }
+  ],
+  "canary_per_task_seconds_v21_vs_v22": [
+    {
+      "task": "break-filter-js-from-html",
+      "v21_s": 898,
+      "v22_s": 421
+    },
+    {
+      "task": "extract-elf",
+      "v21_s": 886,
+      "v22_s": 165
+    },
+    {
+      "task": "sanitize-git-repo",
+      "v21_s": 733,
+      "v22_s": 117
+    },
+    {
+      "task": "nginx-request-logging",
+      "v21_s": 296,
+      "v22_s": 81
+    }
+  ]
+}

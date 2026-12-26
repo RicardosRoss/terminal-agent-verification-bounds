@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-label="89 题离线回放：稳题误扰率、目标召回率与复核算力开销对比">
+  <title>89 题离线回放：稳题误扰率、目标召回率与复核算力开销对比</title>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Inter', 'Segoe UI', sans-serif; fill: #0f172a; }
+    .mono { font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; }
+    .title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 12px; font-weight: 400; fill: #64748b; }
+    .panel-title { font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .axis-label { font-size: 11.5px; font-weight: 600; fill: #334155; }
+    .tick { font-size: 10.8px; fill: #64748b; }
+    .val { font-size: 11.5px; font-weight: 700; fill: #0f172a; }
+    .note { font-size: 10.8px; fill: #334155; }
+  </style>
+  <rect x="0" y="0" width="960" height="420" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="24" y="32" class="title">图 2：89 题双基线（v16 &amp; v20.1）生产代码离线回放——从无差别双解到三层轻量护栏</text>
+  <text x="24" y="51" class="subtitle">基于全部 178 条真实容器轨迹精确回放（22 道 5/5 全稳金丝雀 + 37 道波动题 + 30 道全败题；100% 清除题面关键词耦合）</text>
+  <rect x="22" y="68" width="294" height="330" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="36" y="92" class="panel-title">A. 22 道全稳题误扰率（越低越好）</text>
+  <text x="36" y="110" class="tick">无故重跑稳题会浪费 KV 缓存与并发槽位</text>
+  <text x="151" y="149" text-anchor="end" font-size="10.4" font-weight="600" fill="#334155">v20.1 无条件 BO2</text>
+  <rect x="158" y="134" width="67.1" height="22" rx="3" fill="#dc2626"/>
+  <text x="230.1" y="149" font-size="10.2" font-weight="700" fill="#dc2626">81.8% (18/22)</text>
+  <text x="151" y="190" text-anchor="end" font-size="10.4" font-weight="600" fill="#334155">v21 文件启发式门控</text>
+  <rect x="158" y="175" width="63.4" height="22" rx="3" fill="#d97706"/>
+  <text x="226.4" y="190" font-size="10.2" font-weight="700" fill="#d97706">77.3% (17/22)</text>
+  <text x="151" y="231" text-anchor="end" font-size="10.4" font-weight="600" fill="#334155">v22.1 L1 轻复核 (v16)</text>
+  <rect x="158" y="216" width="11.2" height="22" rx="3" fill="#2563eb"/>
+  <text x="174.2" y="231" font-size="10.2" font-weight="700" fill="#2563eb">13.6% (3/22)</text>
+  <text x="151" y="272" text-anchor="end" font-size="10.4" font-weight="600" fill="#334155">v22.1 L1 轻复核 (v20.1)</text>
+  <rect x="158" y="257" width="3.7" height="22" rx="3" fill="#2563eb"/>
+  <text x="166.7" y="272" font-size="10.2" font-weight="700" fill="#2563eb">4.5% (1/22)</text>
+  <text x="151" y="313" text-anchor="end" font-size="10.4" font-weight="600" fill="#334155">v22.1 L2 中期换路 (v16)</text>
+  <rect x="158" y="298" width="2.5" height="22" rx="3" fill="#059669"/>
+  <text x="165.5" y="313" font-size="10.2" font-weight="700" fill="#059669">0.0% (0/22)</text>
+  <text x="151" y="354" text-anchor="end" font-size="10.4" font-weight="600" fill="#334155">v22.1 L3 末期防绕过</text>
+  <rect x="158" y="339" width="2.5" height="22" rx="3" fill="#059669"/>
+  <text x="165.5" y="354" font-size="10.2" font-weight="700" fill="#059669">0.0% (0/22)</text>
+  <rect x="333" y="68" width="294" height="330" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="347" y="92" class="panel-title">B. 失分靶点覆盖与熔断纯度</text>
+  <text x="347" y="110" class="tick">各自瞄准交卷假阳性、中期卡死与硬墙止损</text>
+  <text x="466" y="149" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">v21 门控命中波动假阳性</text>
+  <rect x="473" y="134" width="2.5" height="22" rx="3" fill="#dc2626"/>
+  <text x="480.5" y="149" font-size="10" font-weight="700" fill="#dc2626">0% (0/6)</text>
+  <text x="466" y="190" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">L1 轻复核召回全量假阳性</text>
+  <rect x="473" y="175" width="44.3" height="22" rx="3" fill="#2563eb"/>
+  <text x="522.3" y="190" font-size="10" font-weight="700" fill="#2563eb">58% (7/12)</text>
+  <text x="466" y="231" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">L2 换路命中 v16 波动败题</text>
+  <rect x="473" y="216" width="38.0" height="22" rx="3" fill="#059669"/>
+  <text x="516.0" y="231" font-size="10" font-weight="700" fill="#059669">50% (6/12)</text>
+  <text x="466" y="272" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">L2 换路命中 v20 波动败题</text>
+  <rect x="473" y="257" width="47.5" height="22" rx="3" fill="#059669"/>
+  <text x="525.5" y="272" font-size="10" font-weight="700" fill="#059669">62% (10/16)</text>
+  <text x="466" y="313" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">L3 拦截 verify=FAIL 交卷</text>
+  <rect x="473" y="298" width="76.0" height="22" rx="3" fill="#7c3aed"/>
+  <text x="554.0" y="313" font-size="10" font-weight="700" fill="#7c3aed">100% (3/3)</text>
+  <text x="466" y="354" text-anchor="end" font-size="10.2" font-weight="600" fill="#334155">tg≥4 负向硬墙熔断纯度</text>
+  <rect x="473" y="339" width="76.0" height="22" rx="3" fill="#0f172a"/>
+  <text x="554.0" y="354" font-size="10" font-weight="700" fill="#0f172a">100% (17/17)</text>
+  <rect x="644" y="68" width="294" height="330" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="658" y="92" class="panel-title">C. 89 题额外复核耗时（秒）</text>
+  <text x="658" y="110" class="tick">相对无差别双解节省 93.5%–96.6% 时间</text>
+  <text x="660" y="136" font-size="10.8" font-weight="600" fill="#334155">v20.1 无条件 BO2</text>
+  <text x="922" y="136" text-anchor="end" font-size="10.6" font-weight="700" fill="#dc2626">13,176 s (1,118 req)</text>
+  <rect x="660" y="143" width="262" height="18" rx="3" fill="#e2e8f0"/>
+  <rect x="660" y="143" width="246.6" height="18" rx="3" fill="#dc2626"/>
+  <text x="660" y="190" font-size="10.8" font-weight="600" fill="#334155">v21 文件启发式 BO2</text>
+  <text x="922" y="190" text-anchor="end" font-size="10.6" font-weight="700" fill="#d97706">11,562 s (−12.2%)</text>
+  <rect x="660" y="197" width="262" height="18" rx="3" fill="#e2e8f0"/>
+  <rect x="660" y="197" width="216.4" height="18" rx="3" fill="#d97706"/>
+  <text x="660" y="244" font-size="10.8" font-weight="600" fill="#334155">v22.1 L1 复核 (v16)</text>
+  <text x="922" y="244" text-anchor="end" font-size="10.6" font-weight="700" fill="#2563eb">~855 s (−93.5%)</text>
+  <rect x="660" y="251" width="262" height="18" rx="3" fill="#e2e8f0"/>
+  <rect x="660" y="251" width="16.0" height="18" rx="3" fill="#2563eb"/>
+  <text x="660" y="298" font-size="10.8" font-weight="600" fill="#334155">v22.1 L1 复核 (v20.1)</text>
+  <text x="922" y="298" text-anchor="end" font-size="10.6" font-weight="700" fill="#059669">~450 s (−96.6%)</text>
+  <rect x="660" y="305" width="262" height="18" rx="3" fill="#e2e8f0"/>
+  <rect x="660" y="305" width="8.4" height="18" rx="3" fill="#059669"/>
+  <rect x="658" y="348" width="266" height="38" rx="5" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+  <text x="791.0" y="371" text-anchor="middle" font-size="10.4" font-weight="700" fill="#059669">API 请求从 1,118 次降至 ~30–57 次 (−95%+)</text>
+</svg>
